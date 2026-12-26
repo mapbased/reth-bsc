@@ -1497,6 +1497,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "art"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "modular-bitfield",
+ "parking_lot",
+ "rand 0.9.5",
+ "windows-sys 0.45.0",
+]
+
+[[package]]
 name = "asn1_der"
 version = "0.7.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2221,6 +2232,96 @@ dependencies = [
 ]
 
 [[package]]
+name = "bsc-arb-plugin"
+version = "0.1.0"
+dependencies = [
+ "alloy-consensus",
+ "alloy-eips",
+ "alloy-evm",
+ "alloy-primitives",
+ "alloy-rlp",
+ "bsc-compact-state-db",
+ "bsc-plugin-api",
+ "bsc-runner-vm",
+ "bytes 1.12.1",
+ "crossbeam-channel",
+ "dashmap",
+ "eyre",
+ "futures",
+ "hex 0.4.3",
+ "parking_lot",
+ "rand 0.9.5",
+ "rayon",
+ "reqwest 0.13.4",
+ "reth-chainspec",
+ "reth-ethereum-primitives",
+ "reth-evm",
+ "reth-primitives-traits",
+ "reth_bsc",
+ "revm",
+ "revm-bytecode",
+ "revm-database",
+ "revm-database-interface",
+ "revm-interpreter",
+ "revm-state",
+ "secp256k1 0.30.0",
+ "serde",
+ "serde_json",
+ "smallvec",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "toml 0.8.23",
+ "tracing",
+]
+
+[[package]]
+name = "bsc-compact-state-db"
+version = "0.1.0"
+dependencies = [
+ "alloy-consensus",
+ "alloy-primitives",
+ "alloy-rlp",
+ "art",
+ "bsc-plugin-api",
+ "bytes 1.12.1",
+ "clap",
+ "crc32fast",
+ "crossbeam-channel",
+ "dashmap",
+ "eyre",
+ "futures",
+ "hex 0.4.3",
+ "libc",
+ "lz4_flex",
+ "memmap2",
+ "modular-bitfield",
+ "parking_lot",
+ "rand 0.9.5",
+ "rayon",
+ "reqwest 0.13.4",
+ "reth-codecs",
+ "reth-db",
+ "reth-db-api",
+ "reth-primitives-traits",
+ "reth_bsc",
+ "revm",
+ "revm-bytecode",
+ "revm-database",
+ "revm-database-interface",
+ "revm-state",
+ "serde",
+ "serde_json",
+ "siphasher",
+ "tar",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "zstd",
+]
+
+[[package]]
 name = "bsc-ef-tests"
 version = "0.1.0"
 dependencies = [
@@ -2253,6 +2354,153 @@ dependencies = [
  "thiserror 2.0.21",
  "tikv-jemallocator",
  "walkdir",
+]
+
+[[package]]
+name = "bsc-plugin-api"
+version = "0.1.0"
+dependencies = [
+ "alloy-consensus",
+ "alloy-primitives",
+ "alloy-rlp",
+ "crossbeam-channel",
+ "eyre",
+ "parking_lot",
+ "reth-ethereum-primitives",
+ "reth-primitives-traits",
+ "revm",
+ "revm-bytecode",
+ "revm-database",
+ "revm-database-interface",
+ "revm-state",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tracing",
+ "zstd",
+]
+
+[[package]]
+name = "bsc-runner-node"
+version = "0.1.0"
+dependencies = [
+ "alloy-consensus",
+ "alloy-eips",
+ "alloy-primitives",
+ "alloy-rlp",
+ "art",
+ "bsc-arb-plugin",
+ "bsc-compact-state-db",
+ "bsc-plugin-api",
+ "bsc-runner-vm",
+ "bytes 1.12.1",
+ "clap",
+ "crossbeam-channel",
+ "eyre",
+ "futures",
+ "hex 0.4.3",
+ "libc",
+ "metrics",
+ "parking_lot",
+ "rand 0.9.5",
+ "reqwest 0.13.4",
+ "reth-chainspec",
+ "reth-consensus",
+ "reth-discv4",
+ "reth-eth-wire",
+ "reth-eth-wire-types",
+ "reth-ethereum-primitives",
+ "reth-metrics",
+ "reth-network",
+ "reth-network-api",
+ "reth-network-p2p",
+ "reth-network-peers",
+ "reth-primitives-traits",
+ "reth-provider",
+ "reth-storage-overlay",
+ "reth-tasks",
+ "reth-transaction-pool",
+ "reth_bsc",
+ "revm",
+ "revm-database",
+ "secp256k1 0.30.0",
+ "serde",
+ "serde_json",
+ "tar",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-tungstenite",
+ "tracing",
+ "zstd",
+]
+
+[[package]]
+name = "bsc-runner-vm"
+version = "0.1.0"
+dependencies = [
+ "alloy-consensus",
+ "alloy-eips",
+ "alloy-evm",
+ "alloy-primitives",
+ "bsc-compact-state-db",
+ "bsc-plugin-api",
+ "bytes 1.12.1",
+ "eyre",
+ "parking_lot",
+ "rand 0.9.5",
+ "reth-chainspec",
+ "reth-ethereum-primitives",
+ "reth-evm",
+ "reth-evm-ethereum",
+ "reth-primitives-traits",
+ "reth-revm",
+ "reth_bsc",
+ "revm",
+ "revm-bytecode",
+ "revm-database",
+ "revm-database-interface",
+ "revm-interpreter",
+ "revm-state",
+ "secp256k1 0.30.0",
+ "smallvec",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "bsc-step"
+version = "0.1.0"
+dependencies = [
+ "alloy-consensus",
+ "alloy-eips",
+ "alloy-primitives",
+ "alloy-rlp",
+ "art",
+ "bsc-arb-plugin",
+ "bsc-compact-state-db",
+ "bsc-plugin-api",
+ "bsc-runner-vm",
+ "bytes 1.12.1",
+ "clap",
+ "eyre",
+ "rand 0.9.5",
+ "reth-chainspec",
+ "reth-ethereum-primitives",
+ "reth-evm",
+ "reth-primitives-traits",
+ "reth_bsc",
+ "revm",
+ "revm-bytecode",
+ "revm-database",
+ "revm-state",
+ "secp256k1 0.30.0",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tracing",
 ]
 
 [[package]]
@@ -6175,6 +6423,9 @@ name = "lz4_flex"
 version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "90071f8077f8e40adfc4b7fe9cd495ce316263f19e75c2211eeff3fdf475a3d9"
+dependencies = [
+ "twox-hash",
+]
 
 [[package]]
 name = "mach2"
@@ -13752,6 +14003,12 @@ dependencies = [
  "sha1",
  "thiserror 2.0.21",
 ]
+
+[[package]]
+name = "twox-hash"
+version = "2.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"
 
 [[package]]
 name = "typeid"

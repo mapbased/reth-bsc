@@ -43,6 +43,9 @@ where
         let last_block = sidecar_entries.last().map(|(number, _)| *number);
 
         // Write blob sidecars to the blob store keyed by tx hash.
+        if crate::shared::should_skip_blob_sidecar_storage() {
+            return Ok(());
+        }
         if let Some(blob_store) = crate::shared::get_global_blob_store() {
             let to_insert = verified_sidecars(&sidecar_entries);
             if !to_insert.is_empty() {

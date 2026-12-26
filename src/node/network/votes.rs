@@ -110,6 +110,9 @@ impl Decodable for VotesPacket {
 /// To avoid DoS from massive batches, only enqueue the first vote if present,
 /// mirroring Geth's logic.
 pub fn handle_votes_broadcast(packet: VotesPacket) {
+    if crate::shared::should_drop_inbound_votes() {
+        return;
+    }
     if let Some(first) = packet.0.into_iter().next() {
         tracing::trace!(target: "bsc::vote", "insert first vote into local pool, target_number: {}, target_hash: {}", first.data.target_number, first.data.target_hash);
         votes::put_vote(first);

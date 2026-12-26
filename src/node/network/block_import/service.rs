@@ -1182,6 +1182,13 @@ where
         }
 
         normalize_empty_withdrawals(&mut Arc::make_mut(&mut block.block).0.block);
+        if let Some(hooks) = crate::shared::get_runner_bypass_hooks() {
+            let now_ns = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_nanos() as u64;
+            (hooks.on_new_block)(Arc::new(block.block.0.block.clone()), now_ns);
+        }
         let local_tip = self.forkchoice_engine.provider.best_block_number().unwrap_or(0);
         let block_number = block.block.0.block.header.number;
         if fetched {

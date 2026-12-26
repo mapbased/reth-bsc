@@ -1,5 +1,19 @@
 [workspace]
-members = [".", "testing/bsc-ef-tests"]
+members = [
+    ".",
+    "testing/bsc-ef-tests",
+    "art",
+    "bsc-runner/crates/compact-state-db",
+    "bsc-runner/crates/plugin-api",
+    "bsc-runner/crates/runner-vm",
+    "bsc-runner/crates/runner-node",
+    "bsc-runner/crates/arb-plugin",
+    "bsc-runner/crates/bsc-step",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
 
 [workspace.dependencies]
 # Keep the node and EF tests on the same Reth release.
@@ -57,6 +71,59 @@ reth-transaction-pool = { git = "https://github.com/bnb-chain/reth.git", tag = "
 reth-trie = { git = "https://github.com/bnb-chain/reth.git", tag = "v1.0.0" }
 reth-trie-common = { git = "https://github.com/bnb-chain/reth.git", tag = "v1.0.0" }
 reth-trie-db = { git = "https://github.com/bnb-chain/reth.git", tag = "v1.0.0" }
+
+# Workspace-local parent, art, and bsc-runner crates
+reth_bsc = { path = "." }
+art = { path = "art" }
+bsc-compact-state-db = { path = "bsc-runner/crates/compact-state-db" }
+bsc-plugin-api = { path = "bsc-runner/crates/plugin-api" }
+bsc-runner-vm = { path = "bsc-runner/crates/runner-vm" }
+bsc-arb-plugin = { path = "bsc-runner/crates/arb-plugin" }
+
+# Shared revm & alloy versions locked with root crate
+revm = "43.0.3"
+revm-database = "43.0.0"
+revm-bytecode = "43.0.0"
+revm-state = "43.0.0"
+revm-interpreter = "43.0.0"
+revm-database-interface = "43.0.0"
+alloy-evm = { version = "0.39.0", features = ["rpc", "overrides"] }
+alloy-consensus = "2.5.0"
+alloy-eips = "2.5.0"
+alloy-rlp = { version = "0.3.16", default-features = false, features = ["core-net"] }
+alloy-primitives = { version = "1.6.1", default-features = false, features = ["map-foldhash"] }
+
+# Shared foundation crates (matched to Cargo.lock)
+modular-bitfield = "0.13"
+siphasher = "1.0"
+zstd = "0.14"
+memmap2 = "0.9"
+crossbeam-channel = "0.5"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "stream"] }
+crc32fast = "1.5"
+smallvec = "1.15"
+dashmap = "6"
+lz4_flex = "0.12"
+tar = "0.4"
+toml = "0.8"
+tokio-tungstenite = "0.29"
+bytes = "1.5"
+clap = { version = "4.4", features = ["derive", "env"] }
+eyre = "0.6"
+futures = "0.3"
+hex = "0.4"
+libc = "0.2"
+metrics = "0.24"
+parking_lot = "0.12"
+rand = "0.9"
+rayon = "1.12"
+secp256k1 = { version = "0.30", features = ["global-context", "std", "recovery"] }
+serde = { version = "1.0", features = ["derive"], default-features = false }
+serde_json = "1.0"
+tempfile = "3"
+thiserror = "2.0"
+tokio = { version = "1.44", features = ["full"] }
+tracing = "0.1"
 
 [package]
 name = "reth_bsc"

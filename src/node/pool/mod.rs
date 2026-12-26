@@ -85,6 +85,27 @@ where
             );
         }
 
+        if let Some(hooks) = crate::shared::get_runner_bypass_hooks() {
+            if let Some(eth_tx) = (&transaction as &dyn std::any::Any)
+                .downcast_ref::<EthPooledTransaction<EthTxSigned>>()
+            {
+                let signed = eth_tx.clone_into_consensus().into_inner();
+                let tx_hash = *signed.tx_hash();
+                let mut raw = Vec::new();
+                alloy_eips::eip2718::Encodable2718::encode_2718(&signed, &mut raw);
+                let now_ns = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap_or_default()
+                    .as_nanos() as u64;
+                (hooks.on_raw_pending_tx)(
+                    tx_hash,
+                    Arc::new(signed),
+                    alloy_primitives::Bytes::from(raw),
+                    now_ns,
+                );
+            }
+        }
+
         if self.osaka_activated.load(Ordering::Relaxed) &&
             transaction.gas_limit() > MAX_TX_GAS_LIMIT_OSAKA
         {

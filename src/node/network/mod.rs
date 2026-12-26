@@ -51,8 +51,8 @@ pub mod evn_peers;
 pub mod handshake;
 mod transaction_policy;
 pub(crate) mod upgrade_status;
-pub(crate) mod votes;
-pub(crate) mod bsc_protocol {
+pub mod votes;
+pub mod bsc_protocol {
     pub mod protocol {
         pub mod handler;
         pub mod proto;

@@ -1029,6 +1029,53 @@ pub fn get_engine_api_tx() -> Option<BscEngineApiTx> {
     ENGINE_API_TX.get().cloned()
 }
 
+// ============ bsc-runner Bypass Hooks & CPU-Spike Switches ============
+
+/// Lock-free zero-copy bypass hooks for `bsc-runner` (default disabled for stock `reth-bsc`).
+pub struct RunnerBypassHooks {
+    /// Zero-copy bypass delivery when a full `NewBlock` arrives (ahead of EngineTree).
+    pub on_new_block: Box<dyn Fn(Arc<crate::BscBlock>, u64) + Send + Sync>,
+    /// Bypass delivery when a new Pending transaction arrives (ahead of TxPool sorting locks).
+    pub on_raw_pending_tx: Box<dyn Fn(B256, Arc<TransactionSigned>, Bytes, u64) + Send + Sync>,
+}
+
+static RUNNER_BYPASS_HOOKS: OnceLock<RunnerBypassHooks> = OnceLock::new();
+static DROP_INBOUND_VOTES: AtomicBool = AtomicBool::new(false);
+static SKIP_BLOB_SIDECAR_STORAGE: AtomicBool = AtomicBool::new(false);
+
+/// Register global `bsc-runner` bypass hooks (first-write-wins).
+pub fn set_runner_bypass_hooks(hooks: RunnerBypassHooks) -> Result<(), RunnerBypassHooks> {
+    RUNNER_BYPASS_HOOKS.set(hooks)
+}
+
+/// Get global `bsc-runner` bypass hooks if registered.
+#[inline]
+pub fn get_runner_bypass_hooks() -> Option<&'static RunnerBypassHooks> {
+    RUNNER_BYPASS_HOOKS.get()
+}
+
+/// Toggle dropping inbound P2P `VotesPacket (0x01)` before BLS verification / vote pool insertion.
+pub fn set_drop_inbound_votes(drop: bool) {
+    DROP_INBOUND_VOTES.store(drop, Ordering::Release);
+}
+
+/// Returns `true` when inbound P2P votes should be dropped immediately.
+#[inline]
+pub fn should_drop_inbound_votes() -> bool {
+    DROP_INBOUND_VOTES.load(Ordering::Relaxed)
+}
+
+/// Toggle skipping KZG sidecar verification & `blob_store` writes in `BscStorage::write_block_bodies`.
+pub fn set_skip_blob_sidecar_storage(skip: bool) {
+    SKIP_BLOB_SIDECAR_STORAGE.store(skip, Ordering::Release);
+}
+
+/// Returns `true` when blob sidecar KZG verification and disk persistence should be skipped.
+#[inline]
+pub fn should_skip_blob_sidecar_storage() -> bool {
+    SKIP_BLOB_SIDECAR_STORAGE.load(Ordering::Relaxed)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

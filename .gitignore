@@ -7,3 +7,5 @@ test-datadir/
 
 # static musl build cargo cache (see https://app.clickup.com/25652588/docs/revbc-65897/revbc-365597)
 .cargo-musl/
+/art/
+/bsc-runner/
