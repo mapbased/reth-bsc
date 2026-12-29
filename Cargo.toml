@@ -96,6 +96,7 @@ alloy-primitives = { version = "1.6.1", default-features = false, features = ["m
 # Shared foundation crates (matched to Cargo.lock)
 modular-bitfield = "0.13"
 siphasher = "1.0"
+snap = "1"
 zstd = "0.14"
 memmap2 = "0.9"
 crossbeam-channel = "0.5"
